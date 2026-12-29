@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Головне меню — Бриз &amp; Бриж</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --sea-dark: #12263a;      /* Глубокий синий */
+            --sea-breeze: #008080;    /* Морская волна */
+            --sand: #f4ebd9;          /* Песочный фон */
+            --white: #ffffff;
+            --text-dark: #2b2d42;
+            --text-muted: #6c757d;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--sand);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0 0 40px 0; /* Убрали верхний padding, чтобы шапка была вплотную к краю */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* --- Стили Главной Шапки --- */
+        .main-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: var(--white);
+            box-shadow: 0 2px 8px rgba(18, 38, 58, 0.08);
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--sea-dark);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--sea-breeze);
+        }
+
+        .nav-user-zone {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-left: auto;
+            font-weight: 500;
+        }
+
+        .logout-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .logout-link:hover {
+            color: #ef4444;
+        }
+
+        /* Стиль кнопки админки, которая появляется только у админа */
+        .admin-badge-btn {
+            background-color: #ef4444;
+            color: white !important;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 6px rgba(239, 68, 68, 0.2);
+            transition: var(--transition);
+        }
+
+        .admin-badge-btn:hover {
+            background-color: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        /* --- Стили контента меню --- */
+        .menu-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 0 20px;
+        }
+        .menu-header h1 {
+            font-size: 2.5rem;
+            color: var(--sea-dark);
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+        .menu-header p {
+            margin: 0;
+            color: var(--sea-breeze);
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+        .menu-header::after {
+            content: "⚓";
+            display: block;
+            font-size: 1.5rem;
+            color: var(--sea-breeze);
+            margin-top: 15px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 20px;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .menu-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(18, 38, 58, 0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(18, 38, 58, 0.03);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(18, 38, 58, 0.15);
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background-color: #f0f4f8;
+            position: relative;
+        }
+
+        .dish-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .menu-card:hover .dish-image {
+            transform: scale(1.06);
+        }
+
+        .card-content {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .dish-title {
+            font-size: 1.25rem;
+            color: var(--sea-dark);
+            margin: 0 0 10px 0;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .dish-ingredients {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0 0 20px 0;
+            line-height: 1.5;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .btn-details {
+            display: block;
+            text-align: center;
+            background-color: var(--sea-dark);
+            border: none;
+            border-radius: 8px;
+            padding: 0;
+            transition: var(--transition);
+        }
+
+        .btn-details a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+        }
+
+        .btn-details:hover {
+            background-color: var(--sea-breeze);
+        }
+
+        @media (max-width: 600px) {
+            .main-navbar {
+                padding: 15px;
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .nav-user-zone {
+                margin-left: 0;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .menu-header h1 {
+                font-size: 2rem;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-navbar">
+        <div class="nav-links">
+<!--            <a href="{{ url_for('home') }}">Головна</a>-->
+            <a href="{{ url_for('menu') }}">Меню</a>
+            <a href="{{ url_for('basket_page') }}">Мої Замовлення</a>
+            <a href="{{ url_for('reserved') }}">Зарерзувати Столик</a>
+
+        </div>
+
+        <div class="nav-user-zone">
+            {% if current_user.is_authenticated %}
+                <span>Привіт, {{ current_user.nickname }}</span>
+
+                {% if current_user.nickname == 'Admin' %}
+                    <a href="{{ url_for('admin') }}" class="admin-badge-btn">⚙️ Панель Адміна</a>
+                {% endif %}
+
+                <a href="{{ url_for('logout') }}" class="logout-link">Вийти</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="logout-link">Увійти</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="menu-header">
+        <h1>Наше меню</h1>
+        <p>Дари моря для справжніх гурманів</p>
+    </div>
+
+    <main class="menu-grid">
+        {% for position in all_positions %}
+            <article class="menu-card">
+                <div class="image-wrapper">
+                    <img class="dish-image" src="/static/menu/{{ position.file_name }}" alt="{{ position.name }}">
+                </div>
+
+                <div class="card-content">
+                    <h3 class="dish-title">{{ position.name }}</h3>
+                    <p class="dish-ingredients">{{ position.ingredients }}</p>
+
+                    <button class="btn-details">
+                        <a href="/position/{{ position.name }}">Оглянути детальніше</a>
+                    </button>
+                </div>
+            </article>
+        {% endfor %}
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мої замовлення — Бриз &amp; Бриж</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --sea-dark: #12263a;
+            --sea-breeze: #008080;
+            --sand: #f4ebd9;
+            --white: #ffffff;
+            --text-dark: #2b2d42;
+            --danger: #ef4444;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--sand);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .actions-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--sea-dark);
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(12, 38, 58, 0.15);
+        }
+        .brand-name {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-nav {
+            text-decoration: none;
+            background-color: var(--sea-breeze);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .btn-nav:hover {
+            background-color: #006666;
+            transform: translateY(-1px);
+        }
+
+        h2 {
+            color: var(--sea-dark);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .flash-msg {
+            background-color: #dcfce7;
+            color: #15803d;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .order-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 20px rgba(18, 38, 58, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--sea-breeze);
+        }
+
+        .order-details h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.1rem;
+            color: var(--sea-dark);
+        }
+        .order-details p {
+            margin: 0 0 10px 0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .order-items {
+            margin: 0;
+            padding: 0 0 0 18px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+        .order-items li {
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .order-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-delete {
+            font-family: inherit;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background-color: #fee2e2;
+            color: var(--danger);
+            transition: var(--transition);
+        }
+        .btn-delete:hover {
+            background-color: var(--danger);
+            color: var(--white);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            background-color: var(--white);
+            border-radius: 12px;
+            color: #64748b;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="actions-bar">
+            <div class="brand-name">Бриз &amp; Бриж</div>
+            <a href="{{ url_for('menu') }}" class="btn-nav">🍽️  Меню</a>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-msg">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h2>Ваші замовлення</h2>
+
+        {% for order in us_orders %}
+            <div class="order-card">
+                <div class="order-details">
+                    <h3>Замовлення №{{ order.id }}</h3>
+                    <p>Створено: {{ order.order_time }}</p>
+
+                    <ul class="order-items">
+                        {% for dish_name, quantity in order.order_list.items() %}
+                            <li>{{ dish_name }} — {{ quantity }} шт.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="order-actions">
+                    <form method="post" style="margin: 0;" onsubmit="return confirm('Ви дійсно хочете видалити це замовлення?');">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <input type="hidden" name="order_id" value="{{ order.id }}">
+                        <input type="hidden" name="action" value="delete">
+                        <button type="submit" class="btn-delete">Видалити</button>
+                    </form>
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                Ви ще не робили замовлень.
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

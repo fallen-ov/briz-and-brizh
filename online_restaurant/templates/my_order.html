@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Замовлення №{{ order.id }} — Бриз &amp; Бриж</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --sea-dark: #12263a;
+            --sea-breeze: #008080;
+            --sand: #f4ebd9;
+            --white: #ffffff;
+            --text-dark: #2b2d42;
+            --border-color: #cbd5e1;
+            --success: #22c55e;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--sand);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--sea-breeze);
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        .back-link:hover {
+            color: var(--sea-dark);
+        }
+
+        .receipt-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(18, 38, 58, 0.08);
+            border-top: 6px solid var(--sea-breeze);
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 2px dashed var(--border-color);
+            padding-bottom: 25px;
+            margin-bottom: 25px;
+        }
+        .receipt-header h2 {
+            margin: 0 0 8px 0;
+            color: var(--sea-dark);
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        .receipt-header p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .items-list {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+        .items-list th {
+            text-align: left;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #64748b;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .items-list td {
+            padding: 14px 0;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .item-name {
+            font-weight: 600;
+            color: var(--sea-dark);
+        }
+        .item-qty {
+            text-align: right;
+            color: #475569;
+        }
+
+        .receipt-footer {
+            border-top: 2px dashed var(--border-color);
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .total-label {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--sea-dark);
+        }
+        .total-amount {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--sea-breeze);
+        }
+
+        .btn-submit-pay {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: var(--success);
+            color: var(--white);
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .btn-submit-pay:hover {
+            background-color: #16a34a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="{{ url_for('my_orders') }}" class="back-link">← Назад до списку</a>
+
+        <div class="receipt-card">
+            <div class="receipt-header">
+                <h2>Замовлення №{{ order.id }}</h2>
+                <p>Дата: {{ order.order_time }}</p>
+            </div>
+
+            <table class="items-list">
+                <thead>
+                    <tr>
+                        <th style="width: 65%;">Страва</th>
+                        <th style="width: 35%; text-align: right;">Кількість</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for dish_name, quantity in order.order_list.items() %}
+                    <tr>
+                        <td class="item-name">{{ dish_name }}</td>
+                        <td class="item-qty">{{ quantity }} шт.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="receipt-footer">
+                <div class="total-label">Всього:</div>
+                <div class="total-amount">{{ total_price }} грн</div>
+            </div>
+
+            <button class="btn-submit-pay" onclick="window.location.href='/my_orders';">Підтвердити та оплатити</button>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бриз &amp; Бриж — Головна</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --sea-dark: #0f1e2d;      /* Глубокая ночная пучина */
+            --sea-breeze: #00a896;    /* Яркая бирюзовая волна */
+            --sand-light: #f8f1e5;    /* Мягкий тёплый песок */
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--sea-dark) 0%, #1a3146 100%);
+            color: var(--white);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Декоративные морские элементы на фоне */
+        body::before {
+            content: "⚓";
+            position: absolute;
+            font-size: 25rem;
+            color: rgba(255, 255, 255, 0.02);
+            bottom: -50px;
+            right: -50px;
+            pointer-events: none;
+        }
+
+        /* Главный контейнер-велком */
+        .welcome-container {
+            text-align: center;
+            padding: 60px 40px;
+            max-width: 600px;
+            width: 90%;
+            z-index: 1;
+        }
+
+        /* Название ресторана */
+        .restaurant-logo {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin: 0 0 10px 0;
+            background: linear-gradient(to right, #ffffff, #a5f3fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .restaurant-tagline {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: var(--sea-breeze);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        /* Приветственный заголовок */
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 40px;
+            color: var(--sand-light);
+            line-height: 1.4;
+        }
+
+        /* Блок с кнопками авторизации */
+        .auth-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Общие стили для кнопок-ссылок */
+        .btn {
+            display: inline-block;
+            padding: 16px 35px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-sizing: border-box;
+            min-width: 170px;
+        }
+
+        /* Кнопка "Вхід" — основная, яркая */
+        .btn-login {
+            background-color: var(--sea-breeze);
+            color: var(--sea-dark);
+            box-shadow: 0 4px 15px rgba(0, 168, 150, 0.3);
+        }
+
+        .btn-login:hover {
+            background-color: var(--white);
+            color: var(--sea-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Кнопка "Реєстрація" — контурная, утонченная */
+        .btn-register {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-register:hover {
+            border-color: var(--sea-breeze);
+            color: var(--sea-breeze);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 168, 150, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 480px) {
+            .restaurant-logo {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+            h1 {
+                font-size: 1.4rem;
+            }
+            .auth-actions {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-container">
+
+        <div class="restaurant-logo">Бриз &amp; Бриж</div>
+        <div class="restaurant-tagline">Ресторан морської кухні</div>
+
+        <hr style="border: 0; height: 1px; background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent); margin-bottom: 30px;">
+
+
+        <h1>Вітаємо у нашому ресторані!</h1>
+
+
+        <div class="auth-actions">
+            <a href="/login" class="btn btn-login">Вхід</a>
+            <a href="/register" class="btn btn-register">Реєстрація</a>
+        </div>
+    </div>
+
+</body>
+</html>

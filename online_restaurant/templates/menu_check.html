@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бриз & Бриж — Перевірка меню</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --sea-dark: #12263a;
+            --sea-breeze: #008080;
+            --sand: #f4ebd9;
+            --white: #ffffff;
+            --text-dark: #2b2d42;
+            --gray-light: #e2e8f0;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--sand);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .brand-header h1 {
+            font-size: 2.2rem;
+            color: var(--sea-dark);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .brand-header p {
+            margin: 5px 0 25px 0;
+            color: var(--sea-breeze);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .admin-nav-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 30px;
+        }
+
+        /* Контейнер таблиці */
+        .table-container {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(18, 38, 58, 0.08);
+            width: 100%;
+            max-width: 1200px;
+            box-sizing: border-box;
+            border-top: 6px solid var(--sea-breeze);
+            overflow-x: auto; /* Для мобільних пристроїв */
+        }
+
+        h2 {
+            color: var(--sea-dark);
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        /* Стилізація таблиці */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--sea-dark);
+            padding: 16px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid var(--gray-light);
+            font-size: 0.95rem;
+            color: #475569;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        /* Статуси Активний / Ні */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .status-badge.active {
+            background-color: #dcfce7;
+            color: var(--success);
+        }
+        .status-badge.inactive {
+            background-color: #fee2e2;
+            color: var(--danger);
+        }
+
+        /* Окремий контейнер для кнопок в одну лінію */
+        .actions-cell {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Кнопки керування */
+        .btn-action {
+            font-family: inherit;
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-status {
+            background-color: var(--sea-dark);
+            color: var(--white);
+        }
+        .btn-status:hover {
+            background-color: var(--sea-breeze);
+        }
+
+        .btn-delete {
+            background-color: #fee2e2;
+            color: var(--danger);
+        }
+        .btn-delete:hover {
+            background-color: var(--danger);
+            color: var(--white);
+        }
+
+        /* Налаштування ширини колонок */
+        .col-id { width: 5%; }
+        .col-name { width: 20%; font-weight: 600; color: var(--sea-dark); }
+        .col-desc { width: 45%; }
+        .col-price { width: 10%; font-weight: 600; }
+        .col-status { width: 10%; }
+        .col-actions { width: 10%; }
+    </style>
+</head>
+<body>
+
+    <div class="brand-header">
+        <h1>Бриз & Бриж</h1>
+        <p>Морський ресторан • Панель керування</p>
+    </div>
+
+    <div class="admin-nav-wrapper">
+        {% include '_admin_navigation.html' %}
+    </div>
+
+    <div class="table-container">
+        <h2>Перевірка та редагування меню</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-id">ID</th>
+                    <th class="col-name">Назва</th>
+                    <th class="col-desc">Опис</th>
+                    <th class="col-price">Ціна (грн)</th>
+                    <th class="col-status">Активний</th>
+                    <th class="col-actions">Дія</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dish in all_dishes %}
+                <tr>
+                    <td>{{ dish.id }}</td>
+                    <td class="col-name">{{ dish.name }}</td>
+                    <td>{{ dish.description }}</td>
+                    <td>{{ dish.price }}</td>
+                    <td>
+                        {% if dish.active %}
+                        <span class="status-badge active">Так</span>
+                        {% else %}
+                        <span class="status-badge inactive">Ні</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="actions-cell">
+                            <form method="post" style="margin:0;">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input type="hidden" name="item_id" value="{{ dish.id }}">
+                                <input type="hidden" name="action" value="toggle_status">
+                                <button type="submit" class="btn-action btn-status">Змінити статус</button>
+                            </form>
+
+                            <form method="post" style="margin:0;" onsubmit="return confirm('Ви дійсно хочете видалити цю страву з меню?');">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input type="hidden" name="item_id" value="{{ dish.id }}">
+                                <input type="hidden" name="action" value="delete">
+                                <button type="submit" class="btn-action btn-delete">Видалити</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 30px; font-style: italic;">
+                        У меню поки немає жодної страви.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

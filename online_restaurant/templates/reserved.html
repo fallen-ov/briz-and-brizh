@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бронювання столика — Бриз &amp; Бриж</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --sea-dark: #12263a;
+            --sea-breeze: #008080;
+            --sand: #f4ebd9;
+            --white: #ffffff;
+            --text-dark: #2b2d42;
+            --border-color: #cbd5e1;
+            --success: #22c55e;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--sand);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .booking-container {
+            width: 100%;
+            max-width: 500px;
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(18, 38, 58, 0.1);
+            border-top: 8px solid var(--sea-breeze);
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        .booking-container::before {
+            content: '🌊';
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            background-color: var(--sand);
+            padding: 0 15px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--sea-dark);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0 0 30px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--sea-dark);
+            margin-bottom: 8px;
+        }
+
+        select, input[type="datetime-local"] {
+            width: 100%;
+            padding: 14px 16px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background-color: #f8fafc;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            outline: none;
+            transition: var(--transition);
+            box-sizing: border-box;
+        }
+
+        select:focus, input[type="datetime-local"]:focus {
+            border-color: var(--sea-breeze);
+            background-color: var(--white);
+            box-shadow: 0 0 0 4px rgba(0, 128, 128, 0.15);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--sea-dark);
+            color: var(--white);
+            border: none;
+            padding: 16px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(18, 38, 58, 0.2);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--sea-breeze);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 128, 128, 0.3);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-home {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background-color: transparent;
+            color: var(--sea-dark);
+            border: 2px solid var(--sea-dark);
+            padding: 14px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 10px;
+            transition: var(--transition);
+            box-sizing: border-box;
+        }
+
+        .btn-home:hover {
+            background-color: var(--sea-dark);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(18, 38, 58, 0.15);
+        }
+
+        .btn-home:active {
+            transform: translateY(0);
+        }
+
+        .status-box {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="booking-container">
+        <h2>Бронювання столика</h2>
+
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <div class="form-group">
+                <label for="table_type">Оберіть тип столика</label>
+                <select name="table_type" id="table_type">
+                    <option value="1-2">🍽️ Камерний (1-2 людини)</option>
+                    <option value="3-4">🥂 Дружній (3-4 людини)</option>
+                    <option value="4+">🎉 Великий (Більше 4-х людей)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="time">Вкажіть дату та час</label>
+                <input type="datetime-local" name="time" id="time" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Підтвердити бронь</button>
+        </form>
+
+        {% if message %}
+            <div class="status-box">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <div style="margin-top: 20px;">
+            <a href="{{ url_for('menu') }}" class="btn-home">На головну</a>
+        </div>
+    </div>
+
+</body>
+</html>

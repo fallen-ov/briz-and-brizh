@@ -1,0 +1,110 @@
+<nav class="admin-navbar">
+    <div class="admin-container">
+        <div class="admin-brand">
+            <span class="admin-icon">⚙️</span>
+            <span>Панель Адміністратора</span>
+        </div>
+        <div class="admin-menu">
+                <a href="{{ url_for('menu') }}" class="admin-link {% if request.path == url_for('menu') %}active{% endif %}">
+                    🍟 Меню
+                </a>
+                <a href="{{ url_for('add_position') }}" class="admin-link {% if request.path == url_for('add_position') %}active{% endif %}">
+                    ➕ Додати позицію
+                </a>
+                <a href="{{ url_for('reservations_check') }}" class="admin-link {% if request.path == url_for('reservations_check') %}active{% endif %}">
+                    📅 Бронювання
+                </a>
+                <a href="{{ url_for('menu_check') }}" class="admin-link">
+                    📋чек-меню
+                </a>
+                <a href="{{ url_for('all_users') }}" class="admin-link">
+                    👨‍👨‍👦 Користувачі
+                </a>
+                <a href="{{ url_for('logout') }}" class="admin-link" style="color: #ef4444;">
+                    🚪 Вийти
+                </a>
+        </div>
+        <div class="admin-user">
+            <span>Привіт, <strong>{{ current_user.nickname }}</strong></span>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .admin-navbar {
+        background-color: #1e293b;
+        color: #f8fafc;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 0;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        width: 100%;
+    }
+
+    .admin-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 60px;
+        padding: 0 20px;
+    }
+
+    .admin-brand {
+        display: flex;
+        align-items: center;
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+
+    .admin-icon { margin-right: 8px; font-size: 1.3rem; }
+
+    .admin-menu {
+        display: flex;
+        gap: 10px;
+        height: 100%;
+        align-items: center;
+    }
+
+    .admin-link {
+        color: #cbd5e1;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .admin-link:hover {
+        background-color: #334155;
+        color: #ffffff;
+    }
+
+    .admin-link.active {
+        background-color: #3b82f6;
+        color: #ffffff;
+    }
+
+    .admin-user { font-size: 0.9rem; color: #94a3b8; }
+    .admin-user strong { color: #3b82f6; }
+
+    /* Адаптивність для мобільних пристроїв */
+    @media (max-width: 768px) {
+        .admin-container {
+            flex-direction: column;
+            height: auto;
+            padding: 15px;
+            gap: 15px;
+        }
+        .admin-menu {
+            flex-direction: column;
+            width: 100%;
+            gap: 5px;
+        }
+        .admin-link {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>

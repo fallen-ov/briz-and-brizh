@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель адміністратора</title>
+</head>
+<body>
+    <nav class="admin-navbar">
+        <div class="admin-container">
+
+            <div class="admin-brand">
+                <span class="admin-icon">⚙️</span>
+                <span>Admin Panel</span>
+            </div>
+
+            <div class="admin-menu">
+                <a href="{{ url_for('menu') }}" class="admin-link {% if request.path == url_for('menu') %}active{% endif %}">
+                    🍟 Меню
+                </a>
+                <a href="{{ url_for('add_position') }}" class="admin-link {% if request.path == url_for('add_position') %}active{% endif %}">
+                    ➕ Додати позицію
+                </a>
+                <a href="{{ url_for('reservations_check') }}" class="admin-link {% if request.path == url_for('reservations_check') %}active{% endif %}">
+                    📅 Бронювання
+                </a>
+                <a href="{{ url_for('menu_check') }}" class="admin-link">
+                    📋чек-меню
+                </a>
+                <a href="{{ url_for('all_users') }}" class="admin-link">
+                    👨‍👨‍👦 Користувачі
+                </a>
+                <a href="{{ url_for('logout') }}" class="admin-link" style="color: #ef4444;">
+                    🚪 Вийти
+                </a>
+
+
+
+
+                </a>
+            </div>
+
+            <div class="admin-user">
+                Адміністратор: <strong>{{ current_user.nickname }}</strong>
+            </div>
+
+        </div>
+    </nav>
+
+<style>
+    /* Основная плашка меню */
+    .admin-navbar {
+        background-color: #1e293b; /* Глубокий темно-серый цвет */
+        color: #f8fafc;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        padding: 0;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Контейнер для выравнивания элементов */
+    .admin-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 60px;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+
+    /* Стили бренда/иконки */
+    .admin-brand {
+        display: flex;
+        align-items: center;
+        font-weight: 700;
+        font-size: 1.1rem;
+        letter-spacing: 0.5px;
+    }
+
+    .admin-icon {
+        margin-right: 10px;
+        font-size: 1.3rem;
+    }
+
+    /* Блок с кнопками */
+    .admin-menu {
+        display: flex;
+        gap: 8px;
+        height: 100%;
+        align-items: center;
+    }
+
+    /* Сами ссылки-кнопки */
+    .admin-link {
+        color: #cbd5e1;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: all 0.2s ease-in-out;
+    }
+
+    /* Эффект при наведении */
+    .admin-link:hover {
+        background-color: #334155;
+        color: #ffffff;
+    }
+
+    /* Стиль для активной вкладки (подсвечивает страницу, на которой находишься) */
+    .admin-link.active {
+        background-color: #3b82f6; /* Красивый синий акцент */
+        color: #ffffff;
+    }
+
+    /* Правая часть с юзером */
+    .admin-user {
+        font-size: 0.9rem;
+        color: #94a3b8;
+    }
+
+    .admin-user strong {
+        color: #3b82f6;
+    }
+
+    /* Адаптивность для мобилок */
+    @media (max-width: 768px) {
+        .admin-container {
+            flex-direction: column;
+            height: auto;
+            padding: 15px;
+            gap: 15px;
+        }
+        .admin-menu {
+            flex-direction: column;
+            width: 100%;
+            gap: 5px;
+        }
+        .admin-link {
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+    }
+</style>
+</body>
+</html>

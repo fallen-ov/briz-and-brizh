@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ваше замовлення — Бриз & Бриж</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --sea-dark: #12263a;      /* Глубокий синий */
+            --sea-breeze: #008080;    /* Морская волна */
+            --sand: #f4ebd9;          /* Песочный фон */
+            --white: #ffffff;
+            --text-dark: #2b2d42;
+            --text-muted: #6c757d;
+            --gray-light: #f0f4f8;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--sand);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Шапка ресторана */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .brand-header h1 {
+            font-size: 2rem;
+            color: var(--sea-dark);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .brand-header p {
+            margin: 5px 0 0 0;
+            color: var(--sea-breeze);
+            font-style: italic;
+        }
+
+        /* Основной контейнер корзины */
+        .cart-container {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(18, 38, 58, 0.08);
+            width: 100%;
+            max-width: 600px;
+            box-sizing: border-box;
+        }
+
+        .cart-title {
+            font-size: 1.4rem;
+            color: var(--sea-dark);
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-weight: 600;
+            border-bottom: 2px solid var(--gray-light);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Список блюд */
+        .order-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background-color: var(--gray-light);
+            border-radius: 10px;
+            transition: var(--transition);
+            border-left: 4px solid var(--sea-breeze);
+        }
+
+        .order-item:hover {
+            transform: translateX(4px);
+            background-color: #e6edf4;
+        }
+
+        .dish-name {
+            font-weight: 600;
+            color: var(--sea-dark);
+            font-size: 1.05rem;
+        }
+
+        .dish-quantity {
+            font-weight: 500;
+            background-color: var(--white);
+            padding: 6px 14px;
+            border-radius: 20px;
+            color: var(--sea-breeze);
+            font-size: 0.9rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Кнопка оформления */
+        .checkout-form {
+            margin-top: 30px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background-color: var(--sea-breeze);
+            color: var(--white);
+            border: none;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 128, 128, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-checkout:hover {
+            background-color: var(--sea-dark);
+            box-shadow: 0 6px 20px rgba(12, 38, 58, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .btn-checkout:active {
+            transform: translateY(0);
+        }
+
+        /* Состояние пустой корзины */
+        .empty-cart {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(18, 38, 58, 0.08);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .empty-cart-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .empty-cart h2 {
+            color: var(--sea-dark);
+            margin: 0 0 10px 0;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .empty-cart p {
+            color: var(--text-muted);
+            margin: 0 0 25px 0;
+            font-size: 1rem;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--sea-dark);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-back:hover {
+            background-color: var(--sea-breeze);
+        }
+
+        @media (max-width: 480px) {
+            .cart-container, .empty-cart {
+                padding: 25px 20px;
+            }
+            body {
+                padding: 20px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <div class="brand-header">
+        <h1>Бриз & Бриж</h1>
+        <p>Морський ресторан</p>
+    </div>
+
+    {% if basket %}
+
+        <div class="cart-container">
+            <h2 class="cart-title">
+                ⚓ Ваше замовлення
+            </h2>
+
+            <ul class="order-list">
+                {% for position in basket %}
+                    <li class="order-item">
+                        <span class="dish-name">{{ position }}</span>
+                        <span class="dish-quantity">к-сть: <strong>{{ basket[position] }}</strong></span>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <form method="post" class="checkout-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="btn-checkout">Оформити замовлення</button>
+            </form>
+        </div>
+    {% else %}
+
+        <div class="empty-cart">
+            <div class="empty-cart-icon">🌊</div>
+            <h2>Ваш список замовлень пустий</h2>
+            <p>Час скуштувати щось морське та вишукане!</p>
+            <a href="/" class="btn-back">Перейти до меню</a>
+        </div>
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кошик — Бриз &amp; Бриж</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --sea-dark: #12263a;
+            --sea-breeze: #008080;
+            --sand: #f4ebd9;
+            --white: #ffffff;
+            --text-dark: #2b2d42;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--sand);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .actions-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--sea-dark);
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(12, 38, 58, 0.15);
+        }
+        .brand-name {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-nav {
+            text-decoration: none;
+            background-color: var(--sea-breeze);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        h2 {
+            color: var(--sea-dark);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .flash-msg {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Елементи в кошику */
+        .basket-item {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 20px rgba(18, 38, 58, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .item-details h3 {
+            margin: 0 0 4px 0;
+            font-size: 1.05rem;
+            color: var(--sea-dark);
+        }
+        .item-details p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .item-total {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--sea-dark);
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: var(--danger);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 5px;
+        }
+        .btn-delete:hover {
+            text-decoration: underline;
+        }
+
+        /* Підвал кошика */
+        .basket-footer {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+            box-shadow: 0 4px 20px rgba(18, 38, 58, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .total-price-label {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .total-price-label span {
+            color: var(--sea-breeze);
+            font-size: 1.5rem;
+        }
+
+        .btn-order {
+            font-family: inherit;
+            background-color: var(--success);
+            color: var(--white);
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .btn-order:hover {
+            background-color: #16a34a;
+        }
+
+        .empty-basket {
+            text-align: center;
+            padding: 50px;
+            background-color: var(--white);
+            border-radius: 12px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="actions-bar">
+            <div class="brand-name">Бриз &amp; Бриж</div>
+            <a href="{{ url_for('menu') }}" class="btn-nav">🍽️ Назад до Меню</a>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-msg">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h2>Ваш кошик</h2>
+
+        {% for item in basket_items %}
+            <div class="basket-item">
+                <div class="item-info">
+                    <img src="{{ url_for('static', filename='menu/' + item.file_name) }}" class="item-image" alt="{{ item.name }}">
+                    <div class="item-details">
+                        <h3>{{ item.name }}</h3>
+                        <p>{{ item.price }} грн × {{ item.quantity }} шт.</p>
+                    </div>
+                </div>
+
+                <div class="item-actions">
+                    <div class="item-total">{{ item.total }} грн</div>
+                    <form method="post" style="margin: 0;">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <input type="hidden" name="dish_name" value="{{ item.name }}">
+                        <button type="submit" class="btn-delete">Видалити</button>
+                    </form>
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-basket">
+                <p style="font-size: 1.1rem; margin-bottom: 20px;">Ваш кошик порожній.</p>
+                <a href="{{ url_for('menu') }}" class="btn-order" style="background-color: var(--sea-breeze);">Перейти до меню</a>
+            </div>
+        {% endfor %}
+
+        {% if basket_items %}
+<!--            <div class="basket-footer">-->
+<!--                <div class="total-price-label">Разом до сплати: <span>{{ total_price }} грн</span></div>-->
+<!--                <form action="{{ url_for('create_order') }}" method="post" style="margin: 0;">-->
+<!--                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">-->
+<!--                    <a href="/final" class="btn-order" style="text-decoration: none; display: inline-block; text-align: center;">-->
+<!--                    Оформити замовлення-->
+<!--                    </a>-->
+
+                </form>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

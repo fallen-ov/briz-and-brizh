@@ -1,0 +1,32 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Telegram sessions, databases & logs
+*.session
+*.session-journal
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+*.sqlite
+*.log
+
+# Python & IDE caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.idea/
+.vscode/
+dist/
+build/
+*.egg-info/
+.DS_Store
+Thumbs.db
